@@ -1,5 +1,5 @@
 /*
- * The Daily Prophet — reader runtime.
+ * Prophet Reader — reader runtime.
  * Injected into the snapshot iframe (sandbox="allow-scripts", opaque origin).
  * Talks to the reader UI in the parent window exclusively via postMessage.
  * Must never contain a closing script tag literal.

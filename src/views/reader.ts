@@ -383,12 +383,12 @@ export function mountReader(
     const safe = doc.meta.title.replace(/[\\/:*?"<>|]+/g, "-").slice(0, 80) || "document";
     const dest = await saveDialog({
       defaultPath: `${safe}.prophet`,
-      filters: [{ name: "Daily Prophet Document", extensions: ["prophet"] }],
+      filters: [{ name: "Prophet Reader Document", extensions: ["prophet"] }],
     });
     if (!dest) return;
     try {
       await exportDocument(id, dest);
-      toast("Exported — share the .prophet file with any Daily Prophet reader");
+      toast("Exported — share the .prophet file with anyone using Prophet Reader");
     } catch (err) {
       toast(`Export failed: ${err}`, "error");
     }
@@ -398,7 +398,7 @@ export function mountReader(
     notebook?.flush();
     const dest = await saveDialog({
       defaultPath: "Notebook.dailyprophet",
-      filters: [{ name: "Daily Prophet Notebook", extensions: ["dailyprophet"] }],
+      filters: [{ name: "Prophet Reader Notebook", extensions: ["dailyprophet"] }],
     });
     if (!dest) return;
     try {

@@ -100,7 +100,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while building The Daily Prophet");
+        .expect("error while building Prophet Reader");
 
     app.run(|app_handle, event| {
         let _ = &app_handle;

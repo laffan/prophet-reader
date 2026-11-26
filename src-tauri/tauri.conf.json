@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "The Daily Prophet",
+  "productName": "Prophet Reader",
   "version": "0.1.0",
   "identifier": "com.thedailyprophet.reader",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "The Daily Prophet",
+        "title": "Prophet Reader",
         "width": 1280,
         "height": 860,
         "minWidth": 940,
@@ -39,15 +39,15 @@
     "fileAssociations": [
       {
         "ext": ["prophet"],
-        "name": "Daily Prophet Document",
-        "description": "A captured story from The Daily Prophet",
+        "name": "Prophet Reader Document",
+        "description": "A captured story from Prophet Reader",
         "mimeType": "application/x-dailyprophet",
         "role": "Editor"
       },
       {
         "ext": ["dailyprophet"],
-        "name": "Daily Prophet Notebook",
-        "description": "A reading notebook from The Daily Prophet",
+        "name": "Prophet Reader Notebook",
+        "description": "A reading notebook from Prophet Reader",
         "mimeType": "application/x-dailyprophet-notebook",
         "role": "Editor"
       },

@@ -2,7 +2,7 @@
 name = "the-daily-prophet"
 version = "0.1.0"
 description = "A reader for interactive, web-based long-form writing. Capture stories as fully interactive offline snapshots and keep them on a shelf."
-authors = ["The Daily Prophet contributors"]
+authors = ["Prophet Reader contributors"]
 edition = "2021"
 
 [lib]

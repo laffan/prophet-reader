@@ -1,4 +1,4 @@
-# The Daily Prophet
+# Prophet Reader
 
 A reader for interactive, web-based long-form writing on macOS and iPadOS. It
 saves a web page, scripts and all, as an archive that still works offline.
@@ -14,7 +14,7 @@ The builds are not code-signed. On macOS, if the app is blocked on first
 launch, move it to Applications and run:
 
 ```sh
-xattr -cr "/Applications/The Daily Prophet.app"
+xattr -cr "/Applications/Prophet Reader.app"
 ```
 
 ### Build from source

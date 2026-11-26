@@ -214,7 +214,7 @@ pub fn import_from_path(app: &AppHandle, path: &Path) -> Result<DocSummary, Stri
     let mut meta: library::DocMeta = {
         let mut raw = String::new();
         zip.by_name("meta.json")
-            .map_err(|_| "not a Daily Prophet document (missing meta.json)".to_string())?
+            .map_err(|_| "not a Prophet Reader document (missing meta.json)".to_string())?
             .read_to_string(&mut raw)
             .map_err(|e| e.to_string())?;
         serde_json::from_str(&raw).map_err(|e| format!("invalid meta.json: {e}"))?
@@ -230,7 +230,7 @@ pub fn import_from_path(app: &AppHandle, path: &Path) -> Result<DocSummary, Stri
         html_name = "main.html";
         let mut f = zip
             .by_name("main.html")
-            .map_err(|_| "not a Daily Prophet document (no page content)".to_string())?;
+            .map_err(|_| "not a Prophet Reader document (no page content)".to_string())?;
         f.read_to_string(&mut html).map_err(|e| e.to_string())?;
     }
     if html.is_empty() {

@@ -1,5 +1,5 @@
 /*
- * The Daily Prophet — capture toolkit.
+ * Prophet Reader — capture toolkit.
  * Injected into every page of the embedded "capture" webview as a Tauri
  * initialization script (document-start). Two responsibilities:
  *

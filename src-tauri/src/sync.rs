@@ -318,7 +318,7 @@ pub fn default_sync_folder(app: AppHandle) -> Result<String, String> {
         .path()
         .document_dir()
         .map_err(|e| format!("no documents dir: {e}"))?
-        .join("The Daily Prophet");
+        .join("Prophet Reader");
     fs::create_dir_all(&dir).map_err(|e| format!("could not create folder: {e}"))?;
     Ok(dir.to_string_lossy().into_owned())
 }

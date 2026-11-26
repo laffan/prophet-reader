@@ -1,8 +1,8 @@
-# The Daily Prophet
+# Prophet Reader
 
 A macOS / iPadOS reader app for **interactive, web-based long-form writing**.
 
-At its core, The Daily Prophet is a capture tool: it creates a fully
+At its core, Prophet Reader is a capture tool: it creates a fully
 interactive, self-contained snapshot of a web page that can be read — and
 played with — completely offline. Each snapshot lives on a Library shelf,
 like a book in Apple Books, and remembers where you stopped reading, what

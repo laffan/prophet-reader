@@ -136,7 +136,7 @@ export function mountSettings(root: HTMLElement, ctx: AppContext): () => void {
     const ok = await confirmModal({
       title: "Use this app's folder instead?",
       body:
-        "The Daily Prophet can only reach its own folder on this device. It appears in the Files app under “On My iPad → The Daily Prophet”, and you can move or copy it into iCloud Drive from there to share it with your Mac. This is not the same as picking an iCloud folder directly.",
+        "Prophet Reader can only reach its own folder on this device. It appears in the Files app under “On My iPad → Prophet Reader”, and you can move or copy it into iCloud Drive from there to share it with your Mac. This is not the same as picking an iCloud folder directly.",
       confirmText: "Use it",
     });
     if (!ok) return;
@@ -279,7 +279,7 @@ export function mountSettings(root: HTMLElement, ctx: AppContext): () => void {
         el(
           "p.settings-desc",
           null,
-          "The Daily Prophet keeps interactive articles readable offline, exactly as they behaved online. Documents are stored as resource archives and served locally, so nothing you read reaches the network.",
+          "Prophet Reader keeps interactive articles readable offline, exactly as they behaved online. Documents are stored as resource archives and served locally, so nothing you read reaches the network.",
         ),
       ),
     );

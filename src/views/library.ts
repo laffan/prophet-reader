@@ -71,7 +71,7 @@ export function mountLibrary(root: HTMLElement, ctx: AppContext): () => void {
           multiple: true,
           filters: [
             { name: "Readable documents", extensions: ["prophet", "webarchive"] },
-            { name: "Daily Prophet Document", extensions: ["prophet"] },
+            { name: "Prophet Reader Document", extensions: ["prophet"] },
             { name: "Safari Web Archive", extensions: ["webarchive"] },
           ],
         });
@@ -305,12 +305,12 @@ export function mountLibrary(root: HTMLElement, ctx: AppContext): () => void {
     const safe = doc.meta.title.replace(/[\\/:*?"<>|]+/g, "-").slice(0, 80) || "document";
     const dest = await saveDialog({
       defaultPath: `${safe}.prophet`,
-      filters: [{ name: "Daily Prophet Document", extensions: ["prophet"] }],
+      filters: [{ name: "Prophet Reader Document", extensions: ["prophet"] }],
     });
     if (!dest) return;
     try {
       await exportDocument(doc.meta.id, dest);
-      toast("Exported — share the .prophet file with any Daily Prophet reader");
+      toast("Exported — share the .prophet file with anyone using Prophet Reader");
     } catch (err) {
       toast(`Export failed: ${err}`, "error");
     }
