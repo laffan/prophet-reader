@@ -145,7 +145,8 @@ npm run tauri dev      # run the desktop app
 npm run tauri build    # produce a bundled macOS app / dmg
 ```
 
-Icons are committed; to regenerate them from scratch:
+Icons are committed and built from `app-icon.jpeg` at the repo root; to
+regenerate them after changing that image:
 
 ```sh
 npm run icon
