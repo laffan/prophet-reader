@@ -1,12 +1,12 @@
 [package]
-name = "the-daily-prophet"
+name = "prophet-reader"
 version = "0.1.0"
 description = "A reader for interactive, web-based long-form writing. Capture stories as fully interactive offline snapshots and keep them on a shelf."
 authors = ["Prophet Reader contributors"]
 edition = "2021"
 
 [lib]
-name = "daily_prophet_lib"
+name = "prophet_reader_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
