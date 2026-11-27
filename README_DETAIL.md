@@ -200,12 +200,19 @@ skip — which makes a folder full of documents look empty. Before each sync
 the app asks iCloud to download the folder's `.prophet` files and waits for
 them, reporting anything still in flight.
 
-For the app's own folder to be visible in the Files app, add these to the
-generated `Info.plist` after `tauri ios init`:
+The app's own folder is visible in the Files app because
+`src-tauri/Info.ios.plist` sets `UIFileSharingEnabled` and
+`LSSupportsOpeningDocumentsInPlace`. Tauri merges that file into the
+generated `Info.plist` on every iOS build, so a freshly generated Xcode
+project needs no hand edits.
 
-```xml
-<key>UIFileSharingEnabled</key><true/>
-<key>LSSupportsOpeningDocumentsInPlace</key><true/>
+The minimum iOS version is `bundle.iOS.minimumSystemVersion` in
+`tauri.conf.json` (15.0). Tauri writes it into the Xcode project only when
+it generates the project, so after changing it, regenerate:
+
+```sh
+rm -rf src-tauri/gen/apple
+npm run tauri ios init
 ```
 
 ## How capture works
