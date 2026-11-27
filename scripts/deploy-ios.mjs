@@ -115,6 +115,32 @@ function swiftSources(dir, out = []) {
 
 checkSwiftPlugins();
 
+/**
+ * On Xcode 27, swift-rs (which builds Tauri's Swift bridge) uses rustup's
+ * llvm-objcopy to keep the plugins' @_cdecl entry points visible. Without it
+ * swift-rs only prints a warning and the link fails much later, so check up
+ * front. It looks in the same place swift-rs does.
+ */
+function checkLlvmTools() {
+  let sysroot;
+  try {
+    sysroot = execFileSync("rustc", ["--print", "sysroot"], { encoding: "utf8" }).trim();
+  } catch {
+    return; // no rustc on PATH: cargo will report that itself
+  }
+  const arch = process.arch === "arm64" ? "aarch64" : "x86_64";
+  const objcopy = join(sysroot, "lib", "rustlib", `${arch}-apple-darwin`, "bin", "llvm-objcopy");
+  if (!existsSync(objcopy)) {
+    console.error(
+      "rustup's llvm-tools component is missing (needed for iOS builds on Xcode 27). Install it with:\n" +
+        "  rustup component add llvm-tools",
+    );
+    process.exit(1);
+  }
+}
+
+checkLlvmTools();
+
 const passthrough = process.argv.slice(2);
 console.log("▸ Building for iOS…");
 execFileSync("npm", ["run", "tauri", "--", "ios", "build", ...passthrough], {

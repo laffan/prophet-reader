@@ -180,6 +180,9 @@ npm run build:ios        # build + install on a connected device (needs ios-depl
 
 You'll need Xcode and an Apple Developer signing identity configured; see
 the [Tauri iOS guide](https://v2.tauri.app/develop/#developing-your-mobile-application).
+On Xcode 27 you also need rustup's `llvm-tools` component
+(`rustup component add llvm-tools`), which swift-rs uses when it builds the
+Swift plugins; `npm run build:ios` checks for it.
 
 **Sync on iPadOS.** The app never picks a sync folder for you — a folder is
 only useful if *you* point it at something that actually syncs. Both
