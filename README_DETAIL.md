@@ -203,11 +203,13 @@ skip — which makes a folder full of documents look empty. Before each sync
 the app asks iCloud to download the folder's `.prophet` files and waits for
 them, reporting anything still in flight.
 
-The app's own folder is visible in the Files app because
-`src-tauri/Info.ios.plist` sets `UIFileSharingEnabled` and
-`LSSupportsOpeningDocumentsInPlace`. Tauri merges that file into the
-generated `Info.plist` on every iOS build, so a freshly generated Xcode
-project needs no hand edits.
+`src-tauri/Info.ios.plist` holds the app's own iOS settings, and Tauri
+merges it into the generated `Info.plist` on every iOS build, so a freshly
+generated Xcode project needs no hand edits. `UIFileSharingEnabled` and
+`LSSupportsOpeningDocumentsInPlace` make the app's folder visible in the
+Files app. `UIApplicationSceneManifest` adopts the UIScene life cycle (one
+window, run by tao's `TaoSceneDelegate`), which apps built with the iOS 27
+SDK must do or they stop at launch.
 
 The minimum iOS version is `bundle.iOS.minimumSystemVersion` in
 `tauri.conf.json` (15.0). Tauri writes it into the Xcode project only when
